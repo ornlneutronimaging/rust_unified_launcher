@@ -1013,6 +1013,22 @@ command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ibeatles/launch_ibe
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ibeatles_preview.png"
 tags = ["ibeatles", "ibeams", "bragg", "edge", "strain", "tof", "combine", "rebin", "open beam", "venus", "beta", "development"]
 
+[[app]]
+name = "Grating Normalization (in development)"
+description = "Normalization of the VENUS neutron grating interferometry data. In development. Five steps: (1) load the sample runs and the open-beam runs side by side (run folders dropped on their side, browsed for, or run numbers; sorted by run number, step n of the sample goes with step n of the open beam; integrated image of a run shown when the pointer is over it); (2) white beam normalization with NeuNorm, sample ÷ open beam per step, by proton charge, with movable / resizable regions and their mean versus step; (3) TOF rebinning: bins holding the same average number of hits per pixel in a region or in the whole image, with the TOF profile, the bin limits and a preview of the rebinned images; (4) TOF normalization: the same bins applied to every run, every bin normalized, written as 32-bit TIFFs with the frames and the wavelength limits of every bin (bins.csv); (5) correlation length: the normalized bins with regions and their mean against ξ = λ × L ÷ p1. Sessions are recorded (what is selected, the pointer, clicks, keys and file dialogs) so that the imaging team can reproduce a problem step by step: a notice says so at the first start, and the 🔒 button at the top right (private mode) turns it off."
+category = "beta"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_grating_normalization/launch_grating_normalization.sh"]
+tags = ["grating", "interferometry", "talbot", "phase stepping", "dark field", "normalization", "open beam", "tof", "rebin", "correlation length", "proton charge", "neunorm", "venus", "beta", "development"]
+
+[[app]]
+name = "Grating Normalization (debug mode)"
+description = "Grating Normalization started in debug mode: opens with the reference data set already loading (IPTS-38831, sample runs 33001-33010, open-beam runs 29661-29670), to try the tool without selecting data."
+category = "beta"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_grating_normalization/launch_grating_normalization.sh", "--debug"]
+tags = ["grating", "interferometry", "normalization", "debug", "test data", "venus", "beta", "development"]
+
 # --------------------------------------------------------------------------
 # System tools
 # --------------------------------------------------------------------------
