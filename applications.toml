@@ -39,6 +39,10 @@
 #                                            # button. Unset: guessed from the
 #                                            # command/tags; false: never
 #   tags        = ["extra", "search", "words"]
+#   added       = "2026-12-01"               # day the tool entered the portal:
+#                                            # a NEW badge sits next to its name
+#                                            # for one month (31 days) from that
+#                                            # day, then disappears by itself
 #   ask_examples = ["did my sample move"]    # questions this tool answers, in
 #                                            # the user's words; read only by
 #                                            # the Ask box (see [ask] below)
@@ -499,6 +503,16 @@ instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_dehydration_hydration/launch_dehydration_hydration.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/dehydration_hydration_preview.png"
 tags = ["denoise", "dehydration", "hydration", "hyperspectral", "mbirtorch", "hsnt", "poisson"]
+
+[[app]]
+name = "Optical Density"
+description = "Optical density OD = -ln(I_sample / I_reference) of a normalized TOF stack (after Lombardo et al., Sci. Rep. 2026): draw a region on the integrated image, select the reference band then the sample band on its profile (file index / TOF / lambda / energy; bands can be moved and resized), and get the OD image of the two bands with its colorbar, the mean OD in the region, and a float32 TIFF export. The detector offset is read from the run's NeXus file when the path names the IPTS and run."
+category = "rust"
+added = "2026-12-01"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_optical_density/launch_rust_optical_density.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_optical_density_preview.png"
+tags = ["optical", "density", "od", "attenuation", "reference", "sample", "band", "tof", "normalized", "ice", "water", "venus"]
 
 [[app]]
 name = "Workflow Runner"
@@ -964,15 +978,6 @@ preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ct
 tags = ["tomography", "nectar", "ct", "reconstruction", "mbirtorch", "torch", "beta", "development"]
 
 [[app]]
-name = "Dehydration / Hydration Correction (beta)"
-description = "Beta version of the dehydration/hydration tool (rust_dehydration_hydration_development, branch mbirtorch_hsnt): the production tool — maximum-likelihood dehydrate/rehydrate of mbirtorch's hsnt package — plus the changes under test before they are merged into production. Logs to dehydration_hydration_beta_<user>.log."
-category = "beta"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_dehydration_hydration_development/launch_dehydration_hydration.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/dehydration_hydration_preview.png"
-tags = ["denoise", "dehydration", "hydration", "hyperspectral", "mbirtorch", "hsnt", "poisson", "beta", "development"]
-
-[[app]]
 name = "Stripes Removal (tomopy)"
 description = "Try the tomopy stripe-removal algorithms (remove_stripe_sf, Vo's sorting / fitting / large / dead / interpolation, Titarenko) on a few sinograms of a CT projection stack, compare before / cleaned / difference, then clean the whole stack. Also launched from NeCTAR's Remove stripes step."
 category = "beta"
@@ -998,15 +1003,6 @@ instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_tof_polarization/launch_tof_polarization_gui.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_tof_polarization_preview.png"
 tags = ["polarization", "polarized", "spin", "tof", "magnetic", "field", "precession", "larmor", "depolarization", "venus", "beta"]
-
-[[app]]
-name = "Optical Density"
-description = "Optical density OD = -ln(I_sample / I_reference) of a normalized TOF stack (after Lombardo et al., Sci. Rep. 2026): draw a region on the integrated image, select the reference band then the sample band on its profile (file index / TOF / lambda / energy; bands can be moved and resized), and get the OD image of the two bands with its colorbar, the mean OD in the region, and a float32 TIFF export. The detector offset is read from the run's NeXus file when the path names the IPTS and run."
-category = "beta"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_optical_density/launch_rust_optical_density.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_optical_density_preview.png"
-tags = ["optical", "density", "od", "attenuation", "reference", "sample", "band", "tof", "normalized", "ice", "water", "venus", "beta"]
 
 [[app]]
 name = "iBeatles 2.0 (in development)"

@@ -461,9 +461,58 @@ struct AppEntry {
     /// disables the check for tools that merely mention a browser.
     #[serde(default)]
     requires_browser: Option<bool>,
+    /// Day (`YYYY-MM-DD`) the tool was added to the portal: its row wears a
+    /// "NEW" badge for `NEW_BADGE_DAYS` days from then on, and drops it by
+    /// itself afterwards (the key can stay in the file).
+    #[serde(default)]
+    added: Option<String>,
+}
+
+/// How long an application counts as new after its `added` day.
+const NEW_BADGE_DAYS: i64 = 31;
+
+/// Days since 1970-01-01 of a `YYYY-MM-DD` date (proleptic Gregorian);
+/// `None` when the text is not a valid calendar day.
+fn days_from_iso(date: &str) -> Option<i64> {
+    let b = date.as_bytes();
+    if b.len() != 10 || b[4] != b'-' || b[7] != b'-' {
+        return None;
+    }
+    let y: i64 = date[0..4].parse().ok()?;
+    let m: i64 = date[5..7].parse().ok()?;
+    let d: i64 = date[8..10].parse().ok()?;
+    let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+    let month_len = match m {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if leap => 29,
+        2 => 28,
+        _ => return None,
+    };
+    if d < 1 || d > month_len {
+        return None;
+    }
+    // Howard Hinnant's days_from_civil.
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y.rem_euclid(400);
+    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    Some(era * 146097 + doe - 719468)
 }
 
 impl AppEntry {
+    /// Wears the "NEW" badge on `today` (`YYYY-MM-DD`): added at most
+    /// `NEW_BADGE_DAYS` days ago. A missing, malformed or future `added`
+    /// (or an unknown `today`) shows no badge.
+    fn is_new_on(&self, today: &str) -> bool {
+        let Some(added) = self.added.as_deref().and_then(days_from_iso) else {
+            return false;
+        };
+        let Some(today) = days_from_iso(today) else { return false };
+        (0..NEW_BADGE_DAYS).contains(&(today - added))
+    }
+
     fn checked_path(&self) -> Option<PathBuf> {
         if let Some(p) = &self.check_path {
             return Some(PathBuf::from(p));
@@ -646,7 +695,16 @@ fn validate_config(cfg: &Config) -> Vec<String> {
             .filter(|i| !cfg.instruments.iter().any(|known| known.id.eq_ignore_ascii_case(i)))
             .map(move |i| format!("\"{}\" lists unknown instrument \"{}\"", a.name, i))
     });
-    unknown_categories.chain(unknown_instruments).collect()
+    let bad_added = cfg.apps.iter().filter_map(|a| {
+        let added = a.added.as_deref()?;
+        days_from_iso(added).is_none().then(|| {
+            format!(
+                "\"{}\" has added = \"{}\": not a YYYY-MM-DD date, no NEW badge shown",
+                a.name, added
+            )
+        })
+    });
+    unknown_categories.chain(unknown_instruments).chain(bad_added).collect()
 }
 
 /// Does a captured launch log look like a "browser already running / profile
@@ -1648,6 +1706,40 @@ fn local_timestamp() -> String {
 }
 
 #[cfg(test)]
+mod new_badge_tests {
+    use super::*;
+
+    #[test]
+    fn days_from_iso_counts_days_and_rejects_bad_dates() {
+        assert_eq!(days_from_iso("1970-01-01"), Some(0));
+        assert_eq!(days_from_iso("2000-03-01"), Some(11017));
+        assert_eq!(
+            days_from_iso("2027-01-01").unwrap() - days_from_iso("2026-12-01").unwrap(),
+            31
+        );
+        assert_eq!(days_from_iso("2026-02-29"), None);
+        assert_eq!(days_from_iso("2026-13-01"), None);
+        assert_eq!(days_from_iso("soon"), None);
+        assert_eq!(days_from_iso(""), None);
+    }
+
+    #[test]
+    fn badge_lasts_a_month_from_the_added_day() {
+        let mut app: AppEntry =
+            toml::from_str("name = \"a\"\ncategory = \"rust\"\nadded = \"2026-12-01\"").unwrap();
+        assert!(app.is_new_on("2026-12-01"));
+        assert!(app.is_new_on("2026-12-31"));
+        assert!(!app.is_new_on("2027-01-01"));
+        assert!(!app.is_new_on("2026-11-30"));
+        assert!(!app.is_new_on(""));
+        app.added = Some("last week".into());
+        assert!(!app.is_new_on("2026-12-01"));
+        app.added = None;
+        assert!(!app.is_new_on("2026-12-01"));
+    }
+}
+
+#[cfg(test)]
 mod notice_tests {
     use super::*;
 
@@ -1889,6 +1981,12 @@ impl App {
         self.config = load_config(&self.config_path, self.instrument.as_deref());
         self.config_mtime = config_mtime(&self.config_path);
         self.previews.clear();
+        // A launcher left open for days: the NEW badges and dated notices
+        // follow the calendar at every reload.
+        let today = local_date();
+        if !today.is_empty() {
+            self.today = today;
+        }
         match &self.config {
             Ok(cfg) => {
                 self.available = cfg.apps.iter().map(|a| a.available()).collect();
@@ -2099,6 +2197,27 @@ struct RowClicks {
     star: bool,
 }
 
+/// The "NEW" pill next to the name of a recently added application.
+fn new_badge(ui: &mut egui::Ui, app: &AppEntry) {
+    egui::Frame::new()
+        .fill(theme::WARNING)
+        .corner_radius(8.0)
+        .inner_margin(egui::Margin::symmetric(6, 1))
+        .show(ui, |ui| {
+            ui.label(
+                egui::RichText::new("NEW")
+                    .strong()
+                    .size(11.0)
+                    .color(theme::TEXT_WHITE),
+            );
+        })
+        .response
+        .on_hover_text(format!(
+            "Added to the portal on {}",
+            app.added.as_deref().unwrap_or("?")
+        ));
+}
+
 /// Returns the row's frame response and what was clicked in it.
 fn app_row(
     ui: &mut egui::Ui,
@@ -2107,6 +2226,7 @@ fn app_row(
     cooling: bool,
     highlighted: bool,
     favorite: bool,
+    is_new: bool,
 ) -> (egui::Response, RowClicks) {
     let mut clicks = RowClicks::default();
     let mut frame = egui::Frame::group(ui.style())
@@ -2121,7 +2241,12 @@ fn app_row(
         ui.horizontal(|ui| {
             ui.vertical(|ui| {
                 ui.set_width(ui.available_width() - 156.0);
-                ui.label(egui::RichText::new(&app.name).strong().size(16.0));
+                ui.horizontal(|ui| {
+                    ui.label(egui::RichText::new(&app.name).strong().size(16.0));
+                    if is_new {
+                        new_badge(ui, app);
+                    }
+                });
                 ui.label(
                     egui::RichText::new(&app.description)
                         .color(theme::text_emphasis(ui.visuals())),
@@ -3348,8 +3473,9 @@ impl eframe::App for App {
                             .unwrap_or(false);
                         let highlighted = self.highlighted == Some(idx);
                         let favorite = self.favorites.contains(&app.name);
+                        let is_new = app.is_new_on(&self.today);
                         let (resp, clicks) =
-                            app_row(ui, app, available, cooling, highlighted, favorite);
+                            app_row(ui, app, available, cooling, highlighted, favorite, is_new);
                         if clicks.launch {
                             *launch_request = Some(idx);
                         }
@@ -3436,8 +3562,9 @@ impl eframe::App for App {
                         .unwrap_or(false);
                     let highlighted = self.highlighted == Some(idx);
                     let favorite = self.favorites.contains(&app.name);
+                    let is_new = app.is_new_on(&self.today);
                     let (resp, clicks) =
-                        app_row(ui, app, available, cooling, highlighted, favorite);
+                        app_row(ui, app, available, cooling, highlighted, favorite, is_new);
                     if clicks.launch {
                         launch_request = Some(idx);
                     }
