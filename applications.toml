@@ -97,6 +97,14 @@
 title = "Neutron Imaging Launcher"
 subtitle = "All VENUS / MARS imaging applications in one place"
 
+# Shared usage database: every launch appends one JSON line to
+# <usage_db>/records/<user>.jsonl (user, local date/time, application,
+# category, host). Viewed with the "Portal Usage Monitor" (CIS category).
+# Comment out to disable recording.
+# Keep this key ABOVE the first [[notice]]: a key written after a [[notice]]
+# block belongs to that notice in TOML, and recording silently stops.
+usage_db = "/SNS/VENUS/shared/software/usage_db"
+
 [[notice]]
 id = "tiff-viewer-renamed-2026-10"
 text = "The TIFF Viewer is now the Neutron Image Viewer (Rust tools category): same viewer, new name — with a menu bar, a brush tool, a joint histogram of two stacks, saved configurations and NeXus / HDF5 arrays loaded as stacks. Scripts calling launch_rust_tiff_viewer.sh keep working."
@@ -107,12 +115,6 @@ id = "normalization-app-2026-11"
 text = "Normalization has a new home: use the Normalization (VENUS & MARS) application (Rust Applications) for white-beam and TOF data, at VENUS and MARS. Same NeuNorm numerics and the same configuration files as the marimo normalization notebooks, which will be retired on December 11, 2026. Not sure which application to use for your data? Try the new Tool Advisor (first entry of Rust Applications)."
 until = "2027-01-15"
 warning = true
-
-# Shared usage database: every launch appends one JSON line to
-# <usage_db>/records/<user>.jsonl (user, local date/time, application,
-# category, host). Viewed with the "Portal Usage Monitor" (CIS category).
-# Comment out to disable recording.
-usage_db = "/SNS/VENUS/shared/software/usage_db"
 
 # The Ask box (under the filter): "describe what you want to do" in plain
 # words, and the best-matching applications are listed under it. Plain
@@ -1019,6 +1021,7 @@ description = "Normalization of the VENUS neutron grating interferometry data. I
 category = "beta"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_grating_normalization/launch_grating_normalization.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_grating_normalization_preview.png"
 tags = ["grating", "interferometry", "talbot", "phase stepping", "dark field", "normalization", "open beam", "tof", "rebin", "correlation length", "proton charge", "neunorm", "venus", "beta", "development"]
 
 [[app]]
