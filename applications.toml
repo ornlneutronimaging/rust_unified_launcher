@@ -292,8 +292,8 @@ preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ne
 tags = ["nexus", "hdf5", "viewer"]
 
 [[app]]
-name = "TOF Profile Viewer and Bin Maker"
-description = "Browse TIFF stacks from a VENUS/Timepix measurement and plot TOF profiles."
+name = "Timepix Rebin Tool"
+description = "Browse TIFF stacks from a VENUS/Timepix measurement, plot TOF profiles and define the TOF bins the images are rebinned with. Formerly the TOF Profile Viewer and Bin Maker."
 category = "view"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_tof_profile_rebin_viewer/launch_tof_profile_rebin_viewer.sh"]
@@ -427,6 +427,7 @@ name = "Normalization (VENUS & MARS)"
 description = "The recommended way to normalize: one desktop GUI replacing the three normalization marimo notebooks (NeuNorm numerics, same outputs): VENUS white beam (iKon-XL / QHY411 radiographs, run numbers or files, crop), VENUS TOF (Timepix tpx1 / tpx3 stacks: run folders, data information window with the quality check, integrated image with crop / background / ROI tools, TOF binning, fill of unmeasured pixels, nrad denoising with before / after histograms, stack statistics) and MARS white beam (folder scan into acquisition configurations, OB / DC matching, manual OB / DC, image tables with one switch per image size, rebin, gamma filter). Session configurations (HDF5) shared with the notebooks, the autonormalization monitor and the workflow runner. Sessions are recorded (what is selected, the pointer, clicks, keys and file dialogs) so that the imaging team can reproduce a problem step by step: a notice says so at the first start, and the 🔒 button at the top right (private mode) turns it off."
 category = "clean"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_normalization/launch_normalization.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_normalization_preview.png"
 tags = ["normalization", "normalize", "ob", "open beam", "dark current", "tof", "white beam", "venus", "mars", "neunorm", "nrad", "ccd", "timepix"]
 ask_examples = ["normalize my runs", "normalize a tof stack", "normalize mars radiographs", "divide the sample by the open beam"]
 
@@ -540,11 +541,11 @@ preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_st
 tags = ["offset", "shift", "stage", "align", "overlay", "profile", "translation", "registration", "batch"]
 
 [[app]]
-name = "Run Registration"
+name = "Timepix Registration Tool"
 description = "Register a series of Timepix runs against a reference run: sub-pixel (x, y) offset of every run measured on the integrated images, checked by eye (slider / play, difference-vs-reference view, offsets table and plot, manual override), then applied to every frame and exported to a new folder that keeps the original run folder names. The registered runs can be opened straight in the Sample Drift Viewer. Whole-pixel mode, headless mode."
 category = "prepare"
 instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_registration_timepix/launch_run_registration.sh"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_registration_timepix/launch_timepix_registration.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_registration_timepix_preview.png"
 tags = ["registration", "register", "align", "drift", "timepix", "runs", "offset", "shift", "sub-pixel", "export"]
 
@@ -1026,6 +1027,14 @@ category = "beta"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ct_reconstruction_development/launch_nectar.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ct_reconstruction_preview.png"
 tags = ["tomography", "nectar", "ct", "reconstruction", "mbirtorch", "torch", "beta", "development"]
+
+[[app]]
+name = "Normalization (VENUS & MARS) — beta"
+description = "Beta version of the Normalization application (rust_normalization_development, branch beta): the same VENUS white beam, VENUS TOF and MARS white beam workflows as the production one, with the changes under test before they are released. Currently identical to the production version (everything tested here was released on December 3, 2026)."
+category = "beta"
+added = "2026-12-03"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_normalization_development/launch_normalization.sh"]
+tags = ["normalization", "normalize", "ob", "open beam", "dark current", "tof", "white beam", "venus", "mars", "neunorm", "nrad", "ccd", "timepix", "beta", "development"]
 
 [[app]]
 name = "Stripes Removal (tomopy)"
