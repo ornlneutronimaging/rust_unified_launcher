@@ -210,25 +210,35 @@ name = "MARS"
 hosts = ["cg1d"]
 backdrop = "/SNS/VENUS/shared/software/git/rust_unified_launcher/logos/mars_beamline.jpg"
 
+# Open categories: by what the user wants to do (not by how a tool is
+# built), in the order of an experiment. Sidebar order = order below.
 [[category]]
-id = "rust"
-name = "Rust Applications"
+id = "view"
+name = "View & Explore"
+
+[[category]]
+id = "experiment"
+name = "Experiment & Monitoring"
+
+[[category]]
+id = "clean"
+name = "Normalize & Clean"
+
+[[category]]
+id = "prepare"
+name = "Crop, Mask & Align"
+
+[[category]]
+id = "ct"
+name = "CT Reconstruction"
+
+[[category]]
+id = "analysis"
+name = "Analysis"
 
 [[category]]
 id = "notebooks"
 name = "Notebooks"
-
-[[category]]
-id = "python"
-name = "Python Applications"
-
-[[category]]
-id = "web"
-name = "Web Applications"
-
-[[category]]
-id = "experiment"
-name = "Experiment"
 
 [[category]]
 id = "tools"
@@ -252,13 +262,13 @@ name = "CIS"
 users = ["j35", "h2b"]
 
 # --------------------------------------------------------------------------
-# Rust applications
+# View & Explore
 # --------------------------------------------------------------------------
 
 [[app]]
 name = "Tool Advisor"
 description = "Not sure which application to use? Give the beamline and the IPTS of your experiment (its detectors tell white beam from TOF), describe what you want to do with your data in your own words, and get the workflow to follow: numbered steps, each with a button that starts the right application of this portal. Leave the description empty to browse every workflow (normalization, CT reconstruction, Bragg edges, resonances, sample drift, cleaning, cropping, masking, stitching, figures and movies…)."
-category = "rust"
+category = "view"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_tool_advisor/launch_tool_advisor.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_tool_advisor_preview.png"
 tags = ["advisor", "help", "guide", "wizard", "workflow", "which tool", "where to start", "recommend", "suggest", "ipts", "venus", "mars"]
@@ -267,97 +277,33 @@ ask_examples = ["which application should I use", "I do not know where to start"
 [[app]]
 name = "Neutron Image Viewer"
 description = "Formerly the TIFF Viewer: browse image stacks of VENUS and MARS (folders of TIFF / FITS images, multi-page / SciTIFF files, NeXus / HDF5 arrays) with regions of interest and their profiles vs file index / TOF / lambda / energy — menu bar, brush tool, joint histogram of two stacks, saved configurations (HDF5), the run's NeXus file in the NeXus Viewer, contrast from the colorbar. Sessions are recorded (what is loaded, the pointer, clicks, keys and file dialogs) so that the imaging team can reproduce a problem step by step: a notice says so at the first start, and File ▸ Private mode turns it off."
-category = "rust"
+category = "view"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_tiff_viewer/launch_rust_neutron_image_viewer.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/tiff_viewer_preview.png"
 tags = ["images", "viewer", "tiff viewer", "tiff", "fits", "nexus", "hdf5", "venus", "mars"]
 ask_examples = ["look at my images", "open the tiff viewer", "draw a region on a stack and plot its profile"]
 
 [[app]]
-name = "McStas Output Viewer"
-description = "Display McStas / McCode monitor files (PSD images and 1-D spectra) with axes in physical units, colormap, contrast range, colorbar, histogram, line profile and TIFF export."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_mcstas_output_viewer/launch_rust_mcstas_output_viewer.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_mcstas_output_viewer_preview.png"
-tags = ["mcstas", "mccode", "simulation", "monitor", "psd", "viewer", "colormap", "histogram", "profile", "tiff"]
-
-[[app]]
-name = "Cylindrical Geometry Correction"
-description = "Flatten the cylindrical modulation of normalized radiographs (white beam tab) or TOF stacks (TOF tab): rotate, crop, detect the cylinder, estimate μ, correct to a uniform thickness, export + config. The ? button opens the instructions in their own window: one illustrated page per step, from what the correction does to the export and the command line."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_cylindrical_geometry_correction/launch_cylindrical_geometry_correction.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_cylindrical_geometry_correction_preview.png"
-tags = ["cylinder", "cylindrical", "geometry", "correction", "chord", "attenuation", "mu", "beer-lambert", "white beam", "time of flight", "tof", "notebook", "instructions", "help", "tutorial"]
+name = "NeXus Viewer"
+description = "Browse the content of a NeXus/HDF5 file: tree view, values, plots and PV search."
+category = "view"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_nexus_viewer/launch_nexus_viewer.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_nexus_viewer_preview.png"
+tags = ["nexus", "hdf5", "viewer"]
 
 [[app]]
 name = "TOF Profile Viewer and Bin Maker"
 description = "Browse TIFF stacks from a VENUS/Timepix measurement and plot TOF profiles."
-category = "rust"
+category = "view"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_tof_profile_rebin_viewer/launch_tof_profile_rebin_viewer.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/tof_profile_viewer_preview.png"
 tags = ["time of flight"]
 
 [[app]]
-name = "Bubble Profile"
-description = "Vertical intensity profiles of a cropped region on a MARS/VENUS radiograph stack, with drifting gas bubbles automatically masked out — whole-stack heat map and CSV export."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_bubble_profile/launch_bubble_profile.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_bubble_profile_preview.png"
-tags = ["bubble", "profile", "mask", "battery", "electrolyte", "heat map", "csv"]
-
-[[app]]
-name = "Peak Difference Map"
-description = "For a stack of TOF image folders: place a crop box inside the sample with a horizontal profile, rebin it, pick a range on each side of a peak on the per-pixel profile, map (right mean − left mean) for every folder, or fit the Kropff Bragg-edge model (iBeatles / iBEAMS method, σ from the whole crop) per pixel / column and map the edge height, position and the other parameters — TIFF + JSON export."
-category = "rust"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_peak_difference_map/launch_peak_difference_map.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_peak_difference_map_preview.png"
-tags = ["peak", "bragg edge", "kropff", "fit", "height", "difference", "crop", "rebin", "profile", "ct", "tof"]
-
-[[app]]
-name = "ROI Selector"
-description = "Select regions of interest on an imaging data set and export a mask file."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_roi_selector/launch_roi_selector.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_roi_selector_preview.png"
-tags = ["mask", "region"]
-
-[[app]]
-name = "Crop TIFF"
-description = "Select a rectangular crop region on a TIFF or .npy stack and export it."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_crop_tiff/launch_crop_tiff.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/crop_tiff_preview.png"
-
-[[app]]
-name = "Cookie Cutter"
-description = "Define rectangular boxes (with optional tilt) on an image stack and export each box as its own cropped stack."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_cookie_cutter/launch_cookie_cutter.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/cookie_cutter_preview.png"
-tags = ["crop", "box", "stack", "tilt"]
-
-[[app]]
-name = "Image Stitcher"
-description = "Stitch two or more TIFF images: automatic phase-correlation alignment, manual drag/nudge fine-tuning, a transparency overlap view, and a depth-weighted average blend exported as float32 TIFF."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_image_stitcher/launch_image_stitcher.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_image_stitcher_preview.png"
-tags = ["stitch", "overlap", "align", "phase correlation", "blend", "tiles", "high resolution", "low resolution"]
-
-[[app]]
-name = "Stage Offset Corrector"
-description = "Two runs of the same sample taken before and after the stage moved: overlay their integrated images (drag, red/cyan, difference, matching horizontal and vertical profiles, auto-align) to find the (x, y) offset, then apply it to a list of run folders and export the shifted stacks into <parent>_shifted_dx_dy/<run>."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_stage_offset_corrector/launch_stage_offset_corrector.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_stage_offset_corrector_preview.png"
-tags = ["offset", "shift", "stage", "align", "overlay", "profile", "translation", "registration", "batch"]
-
-[[app]]
 name = "Sample Drift Viewer"
 description = "Did the sample drift? Load a series of Timepix runs (run numbers such as 19719-19727, or browse for run folders), flip through their integrated images with a slider / play, and follow a line profile of adjustable width across every run: profile overlay, run × position map and sub-pixel shift of each run against a reference run. A PV of the NeXus files (e.g. a sample temperature) can be overlaid on the shift plot with its own y axis on the right. Difference-vs-reference view, CSV export, headless mode."
-category = "rust"
+category = "view"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_sample_drift_viewer/launch_sample_drift_viewer.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_sample_drift_viewer_preview.png"
@@ -365,108 +311,65 @@ tags = ["drift", "timepix", "runs", "integrated", "slider", "profile", "edge", "
 ask_examples = ["tiff integrated images over a stack of runs", "did my sample move during the experiment", "follow a line profile across many runs", "plot the sample temperature against the shift of each run"]
 
 [[app]]
-name = "Outlier Removal"
-description = "ImageJ's Process > Noise > Remove Outliers for VENUS / MARS images (hot / dead pixels, gamma spots), checked bit-for-bit against Fiji. Load runs by number (30420, 30425-30430), browse or drag-and-drop TIFF files / folders; same parameters as ImageJ (radius = cluster size, threshold, bright / dark / both); live before-after histograms and statistics; Before / After / Difference / Split / Blend / Blink views with the replaced pixels marked; export with the same bit depth (spectra files copied) or hand the corrected images back to a calling application. Headless mode."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_outlier_removal/launch_outlier_removal.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_outlier_removal_preview.png"
-tags = ["outlier", "outliers", "imagej", "fiji", "median", "hot pixel", "dead pixel", "gamma", "despeckle", "noise", "clean", "histogram", "qhy", "ccd", "timepix", "filter"]
-
-[[app]]
-name = "Median Filter"
-description = "Median filter of a TOF image stack, built on the Neutron Image Viewer — e.g. to remove the zeros of an open beam. Neighbourhood = N × N pixels × M TOF bins; replace only the selected pixels (zeros, NaN / inf, below / above a threshold — every other pixel keeps its value) or every pixel (classic median filter); selected pixels can be ignored as neighbours so clusters of zeros are filled. Before / after statistics (zeros, NaN, min, max, mean, std, median) and histograms for every image or the integrated image; original and filtered stacks side by side in the embedded viewer (mirrored ROIs, profiles vs TOF / lambda / energy). Export to a new folder: filtered images under the input file names, every additional file of the input folder copied (spectra file, shutter files, …), summed image recomputed, provenance JSON. Folder, file, drag-and-drop or run number as input; headless mode."
-category = "rust"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_median_filter/launch_median_filter.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_median_filter_preview.png"
-tags = ["median", "filter", "zeros", "zero", "open beam", "ob", "tof", "stack", "timepix", "histogram", "statistics", "nan", "dead pixel", "clean", "denoise", "smooth", "export", "headless"]
+name = "McStas Output Viewer"
+description = "Display McStas / McCode monitor files (PSD images and 1-D spectra) with axes in physical units, colormap, contrast range, colorbar, histogram, line profile and TIFF export."
+category = "view"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_mcstas_output_viewer/launch_rust_mcstas_output_viewer.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_mcstas_output_viewer_preview.png"
+tags = ["mcstas", "mccode", "simulation", "monitor", "psd", "viewer", "colormap", "histogram", "profile", "tiff"]
 
 [[app]]
 name = "Metadata Overlapping Images"
 description = "Rust port of the metadata_overlapping_images notebook: write the metadata of a series of images (temperature, motor position, exposure, elapsed time… read from the TIFF tags) on the images, with a scale bar and a live graph of the metadata (current image marked), flip through / play the series, and export the annotated images as PNG files, a TIFF stack and a video (Motion-JPEG AVI, MP4 when ffmpeg is available, GIF) plus the metadata table. Same toolbox as the notebook to clean the metadata string and apply a linear operation; overlays dragged with the mouse; interactive colorbar (drag its ends / middle, wheel, double-click) and colormaps; settings saved as JSON and reusable headless (--headless --settings). Folder, files, drag-and-drop, run numbers (VENUS / MARS) or the 🕘 Recent menu as input; illustrated Help in a window of its own."
-category = "rust"
+category = "view"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_metadata_overlapping_images/launch_metadata_overlapping_images.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_metadata_overlapping_images_preview.png"
 tags = ["metadata", "overlay", "overlapping", "annotate", "text", "scale bar", "graph", "video", "avi", "mp4", "gif", "movie", "animation", "temperature", "furnace", "time", "tiff tags", "epics", "ccd", "mars", "venus", "export", "headless"]
 
-[[app]]
-name = "Stack Tools"
-description = "The file / stack manipulation notebooks as one application: Combine N by N (groups of N consecutive images → add / mean / geometric mean / median, spectra file binned along), Combine selected (many images → one), Combine folders (N folders → one, image by image), Deal (<prefix>_<rest> files into one folder per prefix), Extract evenly spaced (1 file every N, review / replace the kept images, frame-to-frame difference), Rename (new naming schema). TIFF and FITS; run numbers, browse or drag-and-drop; the list of files that will be written is shown before anything is written; metadata carried over; nothing ever deleted. Headless mode for scripts."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_stack_tools/launch_stack_tools.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_stack_tools_preview.png"
-tags = ["combine", "combine images", "n by n", "combine folders", "deal", "extract", "evenly spaced", "rename", "rename files", "merge", "sum", "add", "mean", "median", "geometric mean", "spectra", "tiff", "fits", "notebook", "stack", "files", "headless"]
-ask_examples = ["combine my images 2 by 2", "sum two runs together", "keep one image every 10", "rename my files"]
+# --------------------------------------------------------------------------
+# Experiment & Monitoring
+# --------------------------------------------------------------------------
 
 [[app]]
-name = "Sample Masker"
-description = "Mask part of a sample on a stack of TIFF images: draw rectangles, ellipses, circles, polygons or paint with a brush on the integrated (or any single) image, combine / subtract / invert the selections or let a threshold (value, % of range, percentile, Otsu) build the mask automatically, then export the stack with the masked pixels replaced by NaN, 0 or a value (same file names, bit depth kept when possible, spectra files copied). Run numbers, browse or drag-and-drop as input. The recipe is a small mask config (HDF5 or JSON) saved from the UI, usable as the default config and applied without a window (--headless --config) to other data sets or from a workflow (a threshold is re-evaluated on each data set, regions stay fixed)."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_sample_masker/launch_sample_masker.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_sample_masker_preview.png"
-tags = ["mask", "masking", "sample", "roi", "region", "rectangle", "ellipse", "circle", "polygon", "brush", "threshold", "otsu", "nan", "invert", "stack", "tiff", "export", "headless", "workflow"]
+name = "Experiment Logbook"
+description = "Live logbook of a VENUS or MARS IPTS: the runs appear as they are acquired (the acquiring one on top); type notes about the measurement while it runs, attach pictures (drop / paste / screenshot), draw sketches or annotate a photo, tag runs with colour labels. Shared in <IPTS>/shared/logbook, reload and edit any time, export as PDF / Markdown or send by email."
+category = "experiment"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/experiment_logbook/launch_run_logbook.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/run_logbook_preview.png"
+tags = ["logbook", "notebook", "notes", "live", "monitor", "runs", "ipts", "comments", "pictures", "sketch", "pdf", "email", "venus", "mars"]
 
 [[app]]
-name = "Run Registration"
-description = "Register a series of Timepix runs against a reference run: sub-pixel (x, y) offset of every run measured on the integrated images, checked by eye (slider / play, difference-vs-reference view, offsets table and plot, manual override), then applied to every frame and exported to a new folder that keeps the original run folder names. The registered runs can be opened straight in the Sample Drift Viewer. Whole-pixel mode, headless mode."
-category = "rust"
+name = "VENUS IPTS Report"
+description = "Full report of an IPTS: every run per detector with date/time, duration, proton charge, sample, starting neutron bandwidth (from the run-level file name) and the open beam / dark current runs that pair with it. HTML and CSV export."
+category = "experiment"
 instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_registration_timepix/launch_run_registration.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_registration_timepix_preview.png"
-tags = ["registration", "register", "align", "drift", "timepix", "runs", "offset", "shift", "sub-pixel", "export"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ipts_report/launch_ipts_report.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ipts_report_preview.png"
+tags = ["ipts", "report", "runs", "open beam", "dark current", "proton charge", "bandwidth", "nexus", "html", "csv"]
 
 [[app]]
-name = "Normalization (VENUS & MARS)"
-description = "The recommended way to normalize: one desktop GUI replacing the three normalization marimo notebooks (NeuNorm numerics, same outputs): VENUS white beam (iKon-XL / QHY411 radiographs, run numbers or files, crop), VENUS TOF (Timepix tpx1 / tpx3 stacks: run folders, data information window with the quality check, integrated image with crop / background / ROI tools, TOF binning, fill of unmeasured pixels, nrad denoising with before / after histograms, stack statistics) and MARS white beam (folder scan into acquisition configurations, OB / DC matching, manual OB / DC, image tables with one switch per image size, rebin, gamma filter). Session configurations (HDF5) shared with the notebooks, the autonormalization monitor and the workflow runner. Sessions are recorded (what is selected, the pointer, clicks, keys and file dialogs) so that the imaging team can reproduce a problem step by step: a notice says so at the first start, and the 🔒 button at the top right (private mode) turns it off."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_normalization/launch_normalization.sh"]
-tags = ["normalization", "normalize", "ob", "open beam", "dark current", "tof", "white beam", "venus", "mars", "neunorm", "nrad", "ccd", "timepix"]
-ask_examples = ["normalize my runs", "normalize a tof stack", "normalize mars radiographs", "divide the sample by the open beam"]
-
-[[app]]
-name = "CT Reconstruction (NeCTAR)"
-description = "Neutron CT reconstruction workflows (white beam and TOF) for VENUS and MARS. Now called NeCTAR (Neutron CT Advanced Reconstruction)."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ct_reconstruction/launch_nectar.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ct_reconstruction_preview.png"
-tags = ["tomography", "nectar", "ct", "reconstruction"]
-
-[[app]]
-name = "H5 to TIFF Exporter"
-description = "Extract the normalized projection stacks from a CT reconstruction checkpoint (h5) as float32 TIFF images."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_h5_to_tiff_exporter/launch_h5_to_tiff_exporter.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/h5_to_tiff_exporter_preview.png"
-tags = ["tomography", "hdf5", "tiff", "export", "normalized"]
-
-[[app]]
-name = "Sinogram Viewer"
-description = "Quick look at the sinograms of a CT projection stack (ct_reconstruction h5): pick any row, band average, percentile window, color scales — to judge ring-artifact and stripe removal."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_sinogram_viewer/launch_sinogram_viewer.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_sinogram_viewer_preview.png"
-tags = ["tomography", "sinogram", "hdf5", "ring artifact", "stripes", "viewer"]
-
-[[app]]
-name = "Volume 3D Viewer"
-description = "Explore reconstructed CT volumes (TIFF slices or multi-page TIFF) as orthogonal slices or GPU-rendered 3-D volume."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_3d_visualization/launch_3d_visualization.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_3d_preview.png"
-tags = ["3d", "volume", "ct", "tomography", "viewer"]
-
-[[app]]
-name = "Hyperspectral Masker"
-description = "Create a copy of an input data set with selected pixels masked."
-category = "rust"
+name = "Find IPTS from Run Number"
+description = "Prompt for a VENUS run number and report which IPTS contains it."
+category = "experiment"
 instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_hyperspectra_masker/launch_rust_hyperspectral_makser.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/hyperspectral_masker_preview.png"
+command = ["/bin/bash", "-c", "read -r -p 'VENUS run number: ' rn; /SNS/VENUS/shared/software/bin/find_ipts.sh \"$rn\""]
+check_path = "/SNS/VENUS/shared/software/bin/find_ipts.sh"
+in_terminal = true
+hold_terminal = true
+tags = ["run", "nexus", "ipts", "find", "lookup"]
+
+[[app]]
+name = "Beamline Search"
+description = "Find text or dates anywhere in the VENUS or MARS folders (NeXus metadata & file names, image run folders, shared folders) with a Python-style regular expression; every hit opens in the file browser."
+category = "experiment"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_beamline_search/launch_beamline_search.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_beamline_search_preview.png"
+tags = ["search", "find", "regex", "grep", "nexus", "sample", "title", "date", "ipts", "venus", "mars", "shared", "images"]
 
 [[app]]
 name = "Auto Normalization Monitor at VENUS"
 description = "Monitor the state of the VENUS auto normalization pipeline."
-category = "rust"
+category = "experiment"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_autonormalization_monitor/launch_autonormalization_monitor.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_autonormalization_monitor_preview.png"
@@ -475,7 +378,7 @@ tags = ["normalization", "venus", "auto"]
 [[app]]
 name = "Auto Normalization Monitor at MARS"
 description = "Monitor the state of the MARS auto normalization pipeline."
-category = "rust"
+category = "experiment"
 instruments = ["mars"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_autonormalization_monitor_mars/launch_autonormalization_monitor_mars.sh"]
 tags = ["normalization", "mars", "cg1d", "auto"]
@@ -483,16 +386,78 @@ tags = ["normalization", "mars", "cg1d", "auto"]
 [[app]]
 name = "rustpix Monitor"
 description = "Watch an IPTS (or a list of runs) for Timepix3 .tpx3 runs and histogram each new one with the rustpix command line into a folder of TIFFs (one per TOF bin + summed image + spectra), mirroring the images/ tree under a base output folder."
-category = "rust"
+category = "experiment"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_rustpix_monitor/launch_rustpix_monitor.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rustpix_monitor_preview.png"
 tags = ["rustpix", "tpx3", "timepix3", "monitor", "auto", "tiff", "histogram", "venus"]
 
 [[app]]
+name = "Timepix3 Tool (rustpix)"
+description = "Process Timepix3 (TPX3) pixel detector data with the rustpix GUI."
+category = "experiment"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rustpix/launch_rustpix.sh"]
+tags = ["tpx3", "detector"]
+
+[[app]]
+name = "Venus Beam Monitor"
+description = "Display the beam-monitor signal of VENUS NeXus event files (counts vs TOF and wavelength) and export the histogrammed data to CSV."
+category = "experiment"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_venus_monitor/launch_venus_monitor.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_venus_monitor_preview.png"
+tags = ["monitor", "beam", "nexus", "tof", "wavelength", "csv"]
+
+[[app]]
+name = "Shutter Value Generator"
+description = "Interactive GUI to create the shutter value file — live gap plots, Bragg peaks and output preview."
+category = "experiment"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/make_shutter_value_file/rust_shutter_value/launch_shutter_value_maker.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_shutter_value_maker_preview.png"
+tags = ["venus", "shutter", "bragg", "timepix"]
+
+# --------------------------------------------------------------------------
+# Normalize & Clean
+# --------------------------------------------------------------------------
+
+[[app]]
+name = "Normalization (VENUS & MARS)"
+description = "The recommended way to normalize: one desktop GUI replacing the three normalization marimo notebooks (NeuNorm numerics, same outputs): VENUS white beam (iKon-XL / QHY411 radiographs, run numbers or files, crop), VENUS TOF (Timepix tpx1 / tpx3 stacks: run folders, data information window with the quality check, integrated image with crop / background / ROI tools, TOF binning, fill of unmeasured pixels, nrad denoising with before / after histograms, stack statistics) and MARS white beam (folder scan into acquisition configurations, OB / DC matching, manual OB / DC, image tables with one switch per image size, rebin, gamma filter). Session configurations (HDF5) shared with the notebooks, the autonormalization monitor and the workflow runner. Sessions are recorded (what is selected, the pointer, clicks, keys and file dialogs) so that the imaging team can reproduce a problem step by step: a notice says so at the first start, and the 🔒 button at the top right (private mode) turns it off."
+category = "clean"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_normalization/launch_normalization.sh"]
+tags = ["normalization", "normalize", "ob", "open beam", "dark current", "tof", "white beam", "venus", "mars", "neunorm", "nrad", "ccd", "timepix"]
+ask_examples = ["normalize my runs", "normalize a tof stack", "normalize mars radiographs", "divide the sample by the open beam"]
+
+[[app]]
+name = "Outlier Removal"
+description = "ImageJ's Process > Noise > Remove Outliers for VENUS / MARS images (hot / dead pixels, gamma spots), checked bit-for-bit against Fiji. Load runs by number (30420, 30425-30430), browse or drag-and-drop TIFF files / folders; same parameters as ImageJ (radius = cluster size, threshold, bright / dark / both); live before-after histograms and statistics; Before / After / Difference / Split / Blend / Blink views with the replaced pixels marked; export with the same bit depth (spectra files copied) or hand the corrected images back to a calling application. Headless mode."
+category = "clean"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_outlier_removal/launch_outlier_removal.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_outlier_removal_preview.png"
+tags = ["outlier", "outliers", "imagej", "fiji", "median", "hot pixel", "dead pixel", "gamma", "despeckle", "noise", "clean", "histogram", "qhy", "ccd", "timepix", "filter"]
+
+[[app]]
+name = "Median Filter"
+description = "Median filter of a TOF image stack, built on the Neutron Image Viewer — e.g. to remove the zeros of an open beam. Neighbourhood = N × N pixels × M TOF bins; replace only the selected pixels (zeros, NaN / inf, below / above a threshold — every other pixel keeps its value) or every pixel (classic median filter); selected pixels can be ignored as neighbours so clusters of zeros are filled. Before / after statistics (zeros, NaN, min, max, mean, std, median) and histograms for every image or the integrated image; original and filtered stacks side by side in the embedded viewer (mirrored ROIs, profiles vs TOF / lambda / energy). Export to a new folder: filtered images under the input file names, every additional file of the input folder copied (spectra file, shutter files, …), summed image recomputed, provenance JSON. Folder, file, drag-and-drop or run number as input; headless mode."
+category = "clean"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_median_filter/launch_median_filter.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_median_filter_preview.png"
+tags = ["median", "filter", "zeros", "zero", "open beam", "ob", "tof", "stack", "timepix", "histogram", "statistics", "nan", "dead pixel", "clean", "denoise", "smooth", "export", "headless"]
+
+[[app]]
+name = "NRAD Spot Cleaner"
+description = "Remove spots and hot pixels from radiographs with the NRAD algorithms."
+category = "clean"
+command = ["/SNS/VENUS/shared/software/bin/nrad-gui"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/nrad_spot_cleaner_preview.png"
+
+[[app]]
 name = "BM3D ORNL GUI"
 description = "Denoise imaging data / sinograms with the BM3D ORNL algorithm."
-category = "rust"
+category = "clean"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_bm3dornl/launch_bm3dornl_gui.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/bm3dornlgui_preview.png"
 tags = ["denoise"]
@@ -500,16 +465,196 @@ tags = ["denoise"]
 [[app]]
 name = "Dehydration / Hydration Correction"
 description = "Denoise a stack of neutron images with the maximum-likelihood dehydrate/rehydrate of mbirtorch's hsnt package by Harel Dor (run on the GPU in the git/mbirtorch_hsnt pixi environment): rank estimated by likelihood-ratio tests or given, mle/unconstrained/support spectra, optional dose with a chi-square check, log and diagnostics plots. Exports the TIFFs plus the dehydrated file, report and plots. Sessions are recorded (what is selected, the pointer, clicks, keys and file dialogs) so that the imaging team can reproduce a problem step by step: a notice says so at the first start, and the 🔒 button of the toolbar (private mode) turns it off."
-category = "rust"
+category = "clean"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_dehydration_hydration/launch_dehydration_hydration.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/dehydration_hydration_preview.png"
 tags = ["denoise", "dehydration", "hydration", "hyperspectral", "mbirtorch", "hsnt", "poisson"]
 
 [[app]]
+name = "Workflow Runner"
+description = "Job manager over a table of runs: NeuNorm normalization, crop regions, and dehydration/hydration — with auto-run and per-step logs."
+category = "clean"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_workflow_runner/launch_workflow_runner.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/workflow_runner.png"
+tags = ["workflow", "pipeline", "normalization", "crop", "dehydration", "neunorm", "batch"]
+
+# --------------------------------------------------------------------------
+# Crop, Mask & Align
+# --------------------------------------------------------------------------
+
+[[app]]
+name = "Crop TIFF"
+description = "Select a rectangular crop region on a TIFF or .npy stack and export it."
+category = "prepare"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_crop_tiff/launch_crop_tiff.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/crop_tiff_preview.png"
+
+[[app]]
+name = "Cookie Cutter"
+description = "Define rectangular boxes (with optional tilt) on an image stack and export each box as its own cropped stack."
+category = "prepare"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_cookie_cutter/launch_cookie_cutter.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/cookie_cutter_preview.png"
+tags = ["crop", "box", "stack", "tilt"]
+
+[[app]]
+name = "ROI Selector"
+description = "Select regions of interest on an imaging data set and export a mask file."
+category = "prepare"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_roi_selector/launch_roi_selector.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_roi_selector_preview.png"
+tags = ["mask", "region"]
+
+[[app]]
+name = "Sample Masker"
+description = "Mask part of a sample on a stack of TIFF images: draw rectangles, ellipses, circles, polygons or paint with a brush on the integrated (or any single) image, combine / subtract / invert the selections or let a threshold (value, % of range, percentile, Otsu) build the mask automatically, then export the stack with the masked pixels replaced by NaN, 0 or a value (same file names, bit depth kept when possible, spectra files copied). Run numbers, browse or drag-and-drop as input. The recipe is a small mask config (HDF5 or JSON) saved from the UI, usable as the default config and applied without a window (--headless --config) to other data sets or from a workflow (a threshold is re-evaluated on each data set, regions stay fixed)."
+category = "prepare"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_sample_masker/launch_sample_masker.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_sample_masker_preview.png"
+tags = ["mask", "masking", "sample", "roi", "region", "rectangle", "ellipse", "circle", "polygon", "brush", "threshold", "otsu", "nan", "invert", "stack", "tiff", "export", "headless", "workflow"]
+
+[[app]]
+name = "Hyperspectral Masker"
+description = "Create a copy of an input data set with selected pixels masked."
+category = "prepare"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_hyperspectra_masker/launch_rust_hyperspectral_makser.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/hyperspectral_masker_preview.png"
+
+[[app]]
+name = "Image Stitcher"
+description = "Stitch two or more TIFF images: automatic phase-correlation alignment, manual drag/nudge fine-tuning, a transparency overlap view, and a depth-weighted average blend exported as float32 TIFF."
+category = "prepare"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_image_stitcher/launch_image_stitcher.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_image_stitcher_preview.png"
+tags = ["stitch", "overlap", "align", "phase correlation", "blend", "tiles", "high resolution", "low resolution"]
+
+[[app]]
+name = "Stage Offset Corrector"
+description = "Two runs of the same sample taken before and after the stage moved: overlay their integrated images (drag, red/cyan, difference, matching horizontal and vertical profiles, auto-align) to find the (x, y) offset, then apply it to a list of run folders and export the shifted stacks into <parent>_shifted_dx_dy/<run>."
+category = "prepare"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_stage_offset_corrector/launch_stage_offset_corrector.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_stage_offset_corrector_preview.png"
+tags = ["offset", "shift", "stage", "align", "overlay", "profile", "translation", "registration", "batch"]
+
+[[app]]
+name = "Run Registration"
+description = "Register a series of Timepix runs against a reference run: sub-pixel (x, y) offset of every run measured on the integrated images, checked by eye (slider / play, difference-vs-reference view, offsets table and plot, manual override), then applied to every frame and exported to a new folder that keeps the original run folder names. The registered runs can be opened straight in the Sample Drift Viewer. Whole-pixel mode, headless mode."
+category = "prepare"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_registration_timepix/launch_run_registration.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_registration_timepix_preview.png"
+tags = ["registration", "register", "align", "drift", "timepix", "runs", "offset", "shift", "sub-pixel", "export"]
+
+[[app]]
+name = "Stack Tools"
+description = "The file / stack manipulation notebooks as one application: Combine N by N (groups of N consecutive images → add / mean / geometric mean / median, spectra file binned along), Combine selected (many images → one), Combine folders (N folders → one, image by image), Deal (<prefix>_<rest> files into one folder per prefix), Extract evenly spaced (1 file every N, review / replace the kept images, frame-to-frame difference), Rename (new naming schema). TIFF and FITS; run numbers, browse or drag-and-drop; the list of files that will be written is shown before anything is written; metadata carried over; nothing ever deleted. Headless mode for scripts."
+category = "prepare"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_stack_tools/launch_stack_tools.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_stack_tools_preview.png"
+tags = ["combine", "combine images", "n by n", "combine folders", "deal", "extract", "evenly spaced", "rename", "rename files", "merge", "sum", "add", "mean", "median", "geometric mean", "spectra", "tiff", "fits", "notebook", "stack", "files", "headless"]
+ask_examples = ["combine my images 2 by 2", "sum two runs together", "keep one image every 10", "rename my files"]
+
+# --------------------------------------------------------------------------
+# CT Reconstruction
+# --------------------------------------------------------------------------
+
+[[app]]
+name = "CT Reconstruction (NeCTAR)"
+description = "Neutron CT reconstruction workflows (white beam and TOF) for VENUS and MARS. Now called NeCTAR (Neutron CT Advanced Reconstruction)."
+category = "ct"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ct_reconstruction/launch_nectar.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ct_reconstruction_preview.png"
+tags = ["tomography", "nectar", "ct", "reconstruction"]
+
+[[app]]
+name = "HyperCTui"
+description = "AI-automated CT loop (Rust hype_control application)."
+category = "ct"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/hype_scripts/rust/launch_hype_control.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_hyperctui_preview.png"
+tags = ["ai", "tomography"]
+
+[[app]]
+name = "Sinogram Viewer"
+description = "Quick look at the sinograms of a CT projection stack (ct_reconstruction h5): pick any row, band average, percentile window, color scales — to judge ring-artifact and stripe removal."
+category = "ct"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_sinogram_viewer/launch_sinogram_viewer.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_sinogram_viewer_preview.png"
+tags = ["tomography", "sinogram", "hdf5", "ring artifact", "stripes", "viewer"]
+
+[[app]]
+name = "H5 to TIFF Exporter"
+description = "Extract the normalized projection stacks from a CT reconstruction checkpoint (h5) as float32 TIFF images."
+category = "ct"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_h5_to_tiff_exporter/launch_h5_to_tiff_exporter.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/h5_to_tiff_exporter_preview.png"
+tags = ["tomography", "hdf5", "tiff", "export", "normalized"]
+
+[[app]]
+name = "Volume 3D Viewer"
+description = "Explore reconstructed CT volumes (TIFF slices or multi-page TIFF) as orthogonal slices or GPU-rendered 3-D volume."
+category = "ct"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_3d_visualization/launch_3d_visualization.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_3d_preview.png"
+tags = ["3d", "volume", "ct", "tomography", "viewer"]
+
+# --------------------------------------------------------------------------
+# Analysis
+# --------------------------------------------------------------------------
+
+# ---- Bragg edge & resonance ----
+
+[[app]]
+name = "Bragg-Edge Fitting Website"
+description = "Bragg-edge analysis website: equation playground, fitting demo, and upload & fit."
+category = "analysis"
+section = "Bragg edge & resonance"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/webtools/bragg_edge_fitting_website/launch_website.sh"]
+in_terminal = true
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/strain_fitting_web_tool.png"
+tags = ["bragg edge", "fitting", "web", "santisteban"]
+requires_browser = true
+
+[[app]]
+name = "Strain Contour Mapper"
+description = "Visualize binned strain-mapping data as contour maps or heatmaps, with optional TIFF mask."
+category = "analysis"
+section = "Bragg edge & resonance"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/webtools/strain_contour_mapper/launch_website.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/strain_mapping_web_tool.png"
+tags = ["strain", "contour", "heatmap", "ibeatles", "web"]
+requires_browser = true
+
+[[app]]
+name = "Nereids"
+description = "Nereids GUI (pixi environment)."
+category = "analysis"
+section = "Bragg edge & resonance"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/menu/start_nereids"]
+in_terminal = true
+
+[[app]]
+name = "Peak Difference Map"
+description = "For a stack of TOF image folders: place a crop box inside the sample with a horizontal profile, rebin it, pick a range on each side of a peak on the per-pixel profile, map (right mean − left mean) for every folder, or fit the Kropff Bragg-edge model (iBeatles / iBEAMS method, σ from the whole crop) per pixel / column and map the edge height, position and the other parameters — TIFF + JSON export."
+category = "analysis"
+section = "Bragg edge & resonance"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_peak_difference_map/launch_peak_difference_map.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_peak_difference_map_preview.png"
+tags = ["peak", "bragg edge", "kropff", "fit", "height", "difference", "crop", "rebin", "profile", "ct", "tof"]
+
+[[app]]
 name = "Optical Density"
 description = "Optical density OD = -ln(I_sample / I_reference) of a normalized TOF stack (after Lombardo et al., Sci. Rep. 2026): draw a region on the integrated image, select the reference band then the sample band on its profile (file index / TOF / lambda / energy; bands can be moved and resized), and get the OD image of the two bands with its colorbar, the mean OD in the region, and a float32 TIFF export. The detector offset is read from the run's NeXus file when the path names the IPTS and run."
-category = "rust"
+category = "analysis"
+section = "Bragg edge & resonance"
 added = "2026-12-01"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_optical_density/launch_rust_optical_density.sh"]
@@ -517,57 +662,60 @@ preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_op
 tags = ["optical", "density", "od", "attenuation", "reference", "sample", "band", "tof", "normalized", "ice", "water", "venus"]
 
 [[app]]
-name = "Workflow Runner"
-description = "Job manager over a table of runs: NeuNorm normalization, crop regions, and dehydration/hydration — with auto-run and per-step logs."
-category = "rust"
+name = "iNEUIT (local)"
+description = "Client-side JavaScript port of the NEUIT tools: composition converter, TOF plotter, golden angles, XRD to Bragg peaks, periodic table."
+category = "analysis"
+section = "Bragg edge & resonance"
+command = ["/usr/bin/python3", "/SNS/VENUS/shared/software/git/neuit/webapp/neuit"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/ineuit_local_preview.png"
+in_terminal = true
+tags = ["neuit", "ineuit", "composition", "tof", "periodic table", "xrd", "bragg", "web"]
+requires_browser = true
+
+# ---- Radiography ----
+
+[[app]]
+name = "Bubble Profile"
+description = "Vertical intensity profiles of a cropped region on a MARS/VENUS radiograph stack, with drifting gas bubbles automatically masked out — whole-stack heat map and CSV export."
+category = "analysis"
+section = "Radiography"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_bubble_profile/launch_bubble_profile.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_bubble_profile_preview.png"
+tags = ["bubble", "profile", "mask", "battery", "electrolyte", "heat map", "csv"]
+
+[[app]]
+name = "Cylindrical Geometry Correction"
+description = "Flatten the cylindrical modulation of normalized radiographs (white beam tab) or TOF stacks (TOF tab): rotate, crop, detect the cylinder, estimate μ, correct to a uniform thickness, export + config. The ? button opens the instructions in their own window: one illustrated page per step, from what the correction does to the export and the command line."
+category = "analysis"
+section = "Radiography"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_cylindrical_geometry_correction/launch_cylindrical_geometry_correction.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_cylindrical_geometry_correction_preview.png"
+tags = ["cylinder", "cylindrical", "geometry", "correction", "chord", "attenuation", "mu", "beer-lambert", "white beam", "time of flight", "tof", "notebook", "instructions", "help", "tutorial"]
+
+# ---- Other ----
+
+[[app]]
+name = "Angel"
+description = "Angel analysis application (pixi environment)."
+category = "analysis"
+section = "Other"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/menu/start_angel"]
+in_terminal = true
+
+[[app]]
+name = "VENUS Segmentation Tool"
+description = "Paint multi-class masks on an image and export training-ready masks — all client-side."
+category = "analysis"
+section = "Other"
 instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_workflow_runner/launch_workflow_runner.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/workflow_runner.png"
-tags = ["workflow", "pipeline", "normalization", "crop", "dehydration", "neunorm", "batch"]
-
-[[app]]
-name = "NRAD Spot Cleaner"
-description = "Remove spots and hot pixels from radiographs with the NRAD algorithms."
-category = "rust"
-command = ["/SNS/VENUS/shared/software/bin/nrad-gui"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/nrad_spot_cleaner_preview.png"
-
-[[app]]
-name = "NeXus Viewer"
-description = "Browse the content of a NeXus/HDF5 file: tree view, values, plots and PV search."
-category = "rust"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_nexus_viewer/launch_nexus_viewer.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_nexus_viewer_preview.png"
-tags = ["nexus", "hdf5", "viewer"]
-
-[[app]]
-name = "Venus Beam Monitor"
-description = "Display the beam-monitor signal of VENUS NeXus event files (counts vs TOF and wavelength) and export the histogrammed data to CSV."
-category = "rust"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_venus_monitor/launch_venus_monitor.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_venus_monitor_preview.png"
-tags = ["monitor", "beam", "nexus", "tof", "wavelength", "csv"]
-
-[[app]]
-name = "Timepix3 Tool (rustpix)"
-description = "Process Timepix3 (TPX3) pixel detector data with the rustpix GUI."
-category = "rust"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rustpix/launch_rustpix.sh"]
-tags = ["tpx3", "detector"]
-
-[[app]]
-name = "Shutter Value Generator"
-description = "Interactive GUI to create the shutter value file — live gap plots, Bragg peaks and output preview."
-category = "rust"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/make_shutter_value_file/rust_shutter_value/launch_shutter_value_maker.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_shutter_value_maker_preview.png"
-tags = ["venus", "shutter", "bragg", "timepix"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/webtools/venus_image_segmentation_website/start_segmentation_tool.sh"]
+in_terminal = true
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/class_mask_web_tool.png"
+tags = ["segmentation", "mask", "labeling", "training", "web"]
+requires_browser = true
 
 # --------------------------------------------------------------------------
-# Notebooks (marimo, then Python / Jupyter)
+# Notebooks
 # --------------------------------------------------------------------------
 
 # ---- Marimo ----
@@ -615,127 +763,27 @@ tags = ["ipts"]
 requires_browser = true
 
 # --------------------------------------------------------------------------
-# Python applications
+# System Tools
 # --------------------------------------------------------------------------
 
 [[app]]
-name = "Angel"
-description = "Angel analysis application (pixi environment)."
-category = "python"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/menu/start_angel"]
-in_terminal = true
-
-[[app]]
-name = "iBeatles"
-description = "Bragg-edge strain mapping — sets up a local pixi environment on first run."
-category = "python"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/menu/start_ibeatles"]
-in_terminal = true
-tags = ["bragg edge", "strain"]
-
-[[app]]
-name = "HyperCTui"
-description = "AI-automated CT loop (Rust hype_control application)."
-category = "rust"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/hype_scripts/rust/launch_hype_control.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_hyperctui_preview.png"
-tags = ["ai", "tomography"]
-
-[[app]]
-name = "Nereids"
-description = "Nereids GUI (pixi environment)."
-category = "rust"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/menu/start_nereids"]
-in_terminal = true
-
-# --------------------------------------------------------------------------
-# Web applications
-# --------------------------------------------------------------------------
-
-[[app]]
-name = "Bragg-Edge Fitting Website"
-description = "Bragg-edge analysis website: equation playground, fitting demo, and upload & fit."
-category = "web"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/webtools/bragg_edge_fitting_website/launch_website.sh"]
-in_terminal = true
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/strain_fitting_web_tool.png"
-tags = ["bragg edge", "fitting", "web", "santisteban"]
-requires_browser = true
-
-[[app]]
-name = "Strain Contour Mapper"
-description = "Visualize binned strain-mapping data as contour maps or heatmaps, with optional TIFF mask."
-category = "web"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/webtools/strain_contour_mapper/launch_website.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/strain_mapping_web_tool.png"
-tags = ["strain", "contour", "heatmap", "ibeatles", "web"]
-requires_browser = true
-
-[[app]]
-name = "VENUS Segmentation Tool"
-description = "Paint multi-class masks on an image and export training-ready masks — all client-side."
-category = "web"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/webtools/venus_image_segmentation_website/start_segmentation_tool.sh"]
-in_terminal = true
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/class_mask_web_tool.png"
-tags = ["segmentation", "mask", "labeling", "training", "web"]
-requires_browser = true
-
-[[app]]
-name = "iNEUIT (local)"
-description = "Client-side JavaScript port of the NEUIT tools: composition converter, TOF plotter, golden angles, XRD to Bragg peaks, periodic table."
-category = "web"
-command = ["/usr/bin/python3", "/SNS/VENUS/shared/software/git/neuit/webapp/neuit"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/ineuit_local_preview.png"
-in_terminal = true
-tags = ["neuit", "ineuit", "composition", "tof", "periodic table", "xrd", "bragg", "web"]
-requires_browser = true
-
-# --------------------------------------------------------------------------
-# Experiment
-# --------------------------------------------------------------------------
-
-[[app]]
-name = "VENUS IPTS Report"
-description = "Full report of an IPTS: every run per detector with date/time, duration, proton charge, sample, starting neutron bandwidth (from the run-level file name) and the open beam / dark current runs that pair with it. HTML and CSV export."
-category = "experiment"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ipts_report/launch_ipts_report.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ipts_report_preview.png"
-tags = ["ipts", "report", "runs", "open beam", "dark current", "proton charge", "bandwidth", "nexus", "html", "csv"]
-
-[[app]]
-name = "Experiment Logbook"
-description = "Live logbook of a VENUS or MARS IPTS: the runs appear as they are acquired (the acquiring one on top); type notes about the measurement while it runs, attach pictures (drop / paste / screenshot), draw sketches or annotate a photo, tag runs with colour labels. Shared in <IPTS>/shared/logbook, reload and edit any time, export as PDF / Markdown or send by email."
-category = "experiment"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/experiment_logbook/launch_run_logbook.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/run_logbook_preview.png"
-tags = ["logbook", "notebook", "notes", "live", "monitor", "runs", "ipts", "comments", "pictures", "sketch", "pdf", "email", "venus", "mars"]
-
-[[app]]
-name = "Find IPTS from Run Number"
-description = "Prompt for a VENUS run number and report which IPTS contains it."
-category = "experiment"
-instruments = ["venus"]
-command = ["/bin/bash", "-c", "read -r -p 'VENUS run number: ' rn; /SNS/VENUS/shared/software/bin/find_ipts.sh \"$rn\""]
-check_path = "/SNS/VENUS/shared/software/bin/find_ipts.sh"
+name = "Fix Running Browser / Jupyter"
+description = "Find (and optionally kill) your Firefox/Jupyter processes stuck on the analysis machines."
+category = "tools"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/bin/list_and_fix_running_browser.sh"]
 in_terminal = true
 hold_terminal = true
-tags = ["run", "nexus", "ipts", "find", "lookup"]
+tags = ["firefox", "locked profile", "kill"]
+requires_browser = false
 
 [[app]]
-name = "Beamline Search"
-description = "Find text or dates anywhere in the VENUS or MARS folders (NeXus metadata & file names, image run folders, shared folders) with a Python-style regular expression; every hit opens in the file browser."
-category = "experiment"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_beamline_search/launch_beamline_search.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_beamline_search_preview.png"
-tags = ["search", "find", "regex", "grep", "nexus", "sample", "title", "date", "ipts", "venus", "mars", "shared", "images"]
+name = "System Monitor (btop)"
+description = "Interactive CPU / memory / process monitor for this machine."
+category = "tools"
+command = ["/SNS/VENUS/shared/software/bin/btop"]
+in_terminal = true
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/system_monitor_btop.png"
+tags = ["cpu", "memory", "processes"]
 
 # --------------------------------------------------------------------------
 # Restricted (password protected — see the [[category]] block above)
@@ -988,16 +1036,6 @@ preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/stripes
 tags = ["tomography", "sinogram", "stripes", "ring artifact", "tomopy", "hdf5", "tiff", "nectar", "beta"]
 
 [[app]]
-name = "Marimo Notebooks (beta)"
-description = "Beta version of the general-tools marimo portal — same portal as production (pick a notebook and an IPTS, runs in app mode), but serving the notebooks of the marimo_notebooks_development checkout."
-category = "beta"
-command = ["/SNS/VENUS/shared/software/bin/rust_marimo_portal_general_tools_beta"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/marimo_portal_general_tools_preview.png"
-clear_fontconfig = true
-tags = ["marimo", "beta", "development", "notebooks"]
-requires_browser = true
-
-[[app]]
 name = "TOF Polarization"
 description = "Polarized time-of-flight neutron imaging (after Oji et al., Materials & Design 2023): load the spin-up / spin-down / open-beam runs, draw ROIs on the polarization image and get the TOF polarization of each ROI with a live precession fit (field B, inhomogeneity σ), pixel-wise B / σ maps, and export of the paper-style figures, CSV / TIFF files and results.json."
 category = "beta"
@@ -1032,10 +1070,6 @@ instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_grating_normalization/launch_grating_normalization.sh", "--debug"]
 tags = ["grating", "interferometry", "normalization", "debug", "test data", "venus", "beta", "development"]
 
-# --------------------------------------------------------------------------
-# System tools
-# --------------------------------------------------------------------------
-
 [[app]]
 name = "Root Plant Processing"
 description = "Rust port of the rhizotools / RootPlantProcessing pipeline for plant roots in soil (MARS): stitch the radiographs, crop, water content, root mask, filter, soil distance map, radial water content tables, root thickness and root-only water content — same user_config.txt as the Python package, outputs identical to it, ~100× faster; GUI with per-step viewers and a headless --run mode."
@@ -1044,22 +1078,3 @@ instruments = ["mars"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_root_plant_processing/launch_root_plant_processing.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_root_plant_processing_preview.png"
 tags = ["root", "plant", "rhizotools", "rhizosphere", "soil", "water content", "stitch", "mask", "thickness", "mars", "distmap", "radwc"]
-
-[[app]]
-name = "Fix Running Browser / Jupyter"
-description = "Find (and optionally kill) your Firefox/Jupyter processes stuck on the analysis machines."
-category = "tools"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/bin/list_and_fix_running_browser.sh"]
-in_terminal = true
-hold_terminal = true
-tags = ["firefox", "locked profile", "kill"]
-requires_browser = false
-
-[[app]]
-name = "System Monitor (btop)"
-description = "Interactive CPU / memory / process monitor for this machine."
-category = "tools"
-command = ["/SNS/VENUS/shared/software/bin/btop"]
-in_terminal = true
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/system_monitor_btop.png"
-tags = ["cpu", "memory", "processes"]
