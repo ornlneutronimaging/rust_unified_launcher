@@ -311,6 +311,17 @@ tags = ["drift", "timepix", "runs", "integrated", "slider", "profile", "edge", "
 ask_examples = ["tiff integrated images over a stack of runs", "did my sample move during the experiment", "follow a line profile across many runs", "plot the sample temperature against the shift of each run"]
 
 [[app]]
+name = "Zero Pixel Inspector"
+description = "Why do the images of a Timepix run hold so many zeros? Load one run (run number, raw or autoreduced, or a run folder) and inspect the zeros of every image: zeros per image against what Poisson statistics predicts for the counts, pixels stuck at 0 through the whole TOF stack (per chip, with a mask export), zero-count map, zeros per row / column for each image, histogram of every image. Illustrated help, CSV / TIFF exports, headless mode."
+category = "view"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_zero_pixel_inspector/launch_zero_pixel_inspector.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_zero_pixel_inspector_preview.png"
+added = "2026-12-04"
+tags = ["zero", "zeros", "timepix", "dead pixels", "stuck", "histogram", "poisson", "counts", "detector", "chip", "mcp", "diagnostic", "tof"]
+ask_examples = ["why are there so many zeros in my timepix images", "which pixels never count during a run", "count the zeros of every image of a run", "histogram of each image of a run"]
+
+[[app]]
 name = "McStas Output Viewer"
 description = "Display McStas / McCode monitor files (PSD images and 1-D spectra) with axes in physical units, colormap, contrast range, colorbar, histogram, line profile and TIFF export."
 category = "view"
