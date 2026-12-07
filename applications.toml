@@ -343,7 +343,7 @@ tags = ["metadata", "overlay", "overlapping", "annotate", "text", "scale bar", "
 
 [[app]]
 name = "Volume 3D Viewer"
-description = "Explore reconstructed CT volumes (TIFF slices or multi-page TIFF) as orthogonal slices or GPU-rendered 3-D volume. Segmentation by a range of values selected on the histogram of the volume: the segment is colored in the slices and in 3-D, and saved as a mask (TIFF)."
+description = "Explore reconstructed CT volumes (TIFF slices or multi-page TIFF) as orthogonal slices or GPU-rendered 3-D volume. Segmentation by a range of values selected on the histogram of the volume: only the voxels in the range are shown, in the slices and in 3-D, and the segment is saved as a mask (TIFF)."
 category = "view"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_3d_visualization/launch_3d_visualization.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_3d_preview.png"
