@@ -241,6 +241,10 @@ id = "notebooks"
 name = "Notebooks"
 
 [[category]]
+id = "utilities"
+name = "Utilities"
+
+[[category]]
 id = "tools"
 name = "System Tools"
 
@@ -336,6 +340,23 @@ category = "view"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_metadata_overlapping_images/launch_metadata_overlapping_images.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_metadata_overlapping_images_preview.png"
 tags = ["metadata", "overlay", "overlapping", "annotate", "text", "scale bar", "graph", "video", "avi", "mp4", "gif", "movie", "animation", "temperature", "furnace", "time", "tiff tags", "epics", "ccd", "mars", "venus", "export", "headless"]
+
+[[app]]
+name = "Volume 3D Viewer"
+description = "Explore reconstructed CT volumes (TIFF slices or multi-page TIFF) as orthogonal slices or GPU-rendered 3-D volume. Segmentation by a range of values selected on the histogram of the volume: the segment is colored in the slices and in 3-D, and saved as a mask (TIFF)."
+category = "view"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_3d_visualization/launch_3d_visualization.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_3d_preview.png"
+tags = ["3d", "volume", "ct", "tomography", "viewer", "reconstruction", "slices", "rendering", "segmentation", "segment", "threshold", "histogram", "mask"]
+ask_examples = ["look at my reconstructed volume in 3d", "browse the slices of a ct reconstruction", "segment my volume with a threshold on its histogram"]
+
+[[app]]
+name = "Sinogram Viewer"
+description = "Quick look at the sinograms of a CT projection stack (ct_reconstruction h5): pick any row, band average, percentile window, color scales — to judge ring-artifact and stripe removal."
+category = "view"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_sinogram_viewer/launch_sinogram_viewer.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_sinogram_viewer_preview.png"
+tags = ["tomography", "sinogram", "hdf5", "ring artifact", "stripes", "viewer"]
 
 # --------------------------------------------------------------------------
 # Experiment & Monitoring
@@ -590,30 +611,6 @@ command = ["/bin/bash", "/SNS/VENUS/shared/software/git/hype_scripts/rust/launch
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_hyperctui_preview.png"
 tags = ["ai", "tomography"]
 
-[[app]]
-name = "Sinogram Viewer"
-description = "Quick look at the sinograms of a CT projection stack (ct_reconstruction h5): pick any row, band average, percentile window, color scales — to judge ring-artifact and stripe removal."
-category = "ct"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_sinogram_viewer/launch_sinogram_viewer.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_sinogram_viewer_preview.png"
-tags = ["tomography", "sinogram", "hdf5", "ring artifact", "stripes", "viewer"]
-
-[[app]]
-name = "H5 to TIFF Exporter"
-description = "Extract the normalized projection stacks from a CT reconstruction checkpoint (h5) as float32 TIFF images."
-category = "ct"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_h5_to_tiff_exporter/launch_h5_to_tiff_exporter.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/h5_to_tiff_exporter_preview.png"
-tags = ["tomography", "hdf5", "tiff", "export", "normalized"]
-
-[[app]]
-name = "Volume 3D Viewer"
-description = "Explore reconstructed CT volumes (TIFF slices or multi-page TIFF) as orthogonal slices or GPU-rendered 3-D volume."
-category = "ct"
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_3d_visualization/launch_3d_visualization.sh"]
-preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_3d_preview.png"
-tags = ["3d", "volume", "ct", "tomography", "viewer"]
-
 # --------------------------------------------------------------------------
 # Analysis
 # --------------------------------------------------------------------------
@@ -773,6 +770,18 @@ command = ["/SNS/VENUS/shared/software/bin/rust_jupyter_portal_dedicated_ipts"]
 clear_fontconfig = true
 tags = ["ipts"]
 requires_browser = true
+
+# --------------------------------------------------------------------------
+# Utilities (format conversion and other helpers)
+# --------------------------------------------------------------------------
+
+[[app]]
+name = "H5 to TIFF Exporter"
+description = "Extract the normalized projection stacks from a CT reconstruction checkpoint (h5) as float32 TIFF images."
+category = "utilities"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_h5_to_tiff_exporter/launch_h5_to_tiff_exporter.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/h5_to_tiff_exporter_preview.png"
+tags = ["tomography", "hdf5", "tiff", "export", "normalized"]
 
 # --------------------------------------------------------------------------
 # System Tools
