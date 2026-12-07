@@ -17,6 +17,7 @@
 //! synonyms and per-app example questions — no language model.
 
 mod ask;
+mod feedback;
 mod theme;
 mod tutorial;
 mod tutorial_button;
@@ -1924,6 +1925,8 @@ struct App {
     last_availability_check: f64,
     /// The tutorial, in a window of its own.
     tutorial: tutorial::Tutorial,
+    /// “Feedback”: its button and its window (see `feedback.rs`).
+    feedback: feedback::Feedback,
 }
 
 impl App {
@@ -1963,6 +1966,7 @@ impl App {
             browser_window: None,
             show_versions: false,
             tutorial: tutorial::Tutorial::default(),
+            feedback: feedback::Feedback::default(),
             versions_filter: String::new(),
             versions: None,
             launch_anyway: None,
@@ -2322,15 +2326,21 @@ impl eframe::App for App {
 
         // ------------------------------------------------ global keyboard --
         // Consumed before any widget sees them, so the focused search bar
-        // never swallows the list navigation keys.
-        let (move_up, move_down, enter, escape) = ctx.input_mut(|i| {
-            (
-                i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowUp),
-                i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowDown),
-                i.consume_key(egui::Modifiers::NONE, egui::Key::Enter),
-                i.consume_key(egui::Modifiers::NONE, egui::Key::Escape),
-            )
-        });
+        // never swallows the list navigation keys. Not while the feedback
+        // window is open: they are for its text (and Esc closes it).
+        let (move_up, move_down, enter, escape) = if self.feedback.is_open() {
+            (false, false, false, false)
+        } else {
+            ctx.input_mut(|i| {
+                (
+                    i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowUp),
+                    i.consume_key(egui::Modifiers::NONE, egui::Key::ArrowDown),
+                    i.consume_key(egui::Modifiers::NONE, egui::Key::Enter),
+                    i.consume_key(egui::Modifiers::NONE, egui::Key::Escape),
+                )
+            })
+        };
+        self.feedback.window(ctx);
         // The Ask box owns ↑/↓/Enter/Esc while it has focus and holds a
         // question; the filtered list gets them otherwise.
         let ask_field_id = egui::Id::new("ask_field");
@@ -2598,6 +2608,7 @@ impl eframe::App for App {
                             {
                                 self.tutorial.toggle();
                             }
+                            self.feedback.toolbar_button(ui);
                             theme::toggle_button(ui);
                             zoom::toggle_button(ui);
                             if !self.search.is_empty()

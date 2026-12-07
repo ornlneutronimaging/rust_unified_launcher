@@ -98,6 +98,15 @@ by a config file instead of hardcoded entries.
   `src/tutorial.rs`: update a page there when a feature changes. The button
   is `src/tutorial_button.rs`, the same file in every VENUS rust tool that
   has a tutorial (reference copy in `rust_normalization`).
+- **Feedback** (**✉ Feedback** button, left of the tutorial one): a small
+  window where the user writes a few words — something that does not work,
+  a missing tool, an idea — and an address to be answered at. **Send**
+  mails them to the imaging team (`RECIPIENT` in `src/feedback.rs`) through
+  the machine's `/usr/sbin/sendmail`, with the user name, the machine and
+  the time; the “Sent, thank you” window then closes by itself after a few
+  seconds. Nothing is logged or kept by the portal. The window is modal:
+  while it shows, the portal behind is dimmed and takes no click or key, so
+  no application can be launched.
 - A top-level `usage_db = "/dir"` records every successful launch as one
   JSON line in `<usage_db>/records/<user>.jsonl` (epoch, local time, user,
   full name, application, category, host, command/url). Best effort on a background
