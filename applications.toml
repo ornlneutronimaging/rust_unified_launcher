@@ -618,6 +618,17 @@ tags = ["ai", "tomography"]
 # ---- Bragg edge & resonance ----
 
 [[app]]
+name = "Resonance Thermometry"
+description = "Measure the temperature of a sample from the Doppler broadening of its neutron resonances (port of the Resonance Thermometry marimo notebook): pick a sample and reference run of an IPTS, draw a region, calibrate the energy axis once per dataset, fit temperature and areal density with NEREIDS, check the residuals, map the temperature across the sample and append the result to a CSV. Goodness of fit gates every temperature. Sessions are recorded for reproducing problems (Recording button = private mode) and the Problem or feature request button sends feedback."
+category = "analysis"
+section = "Bragg edge & resonance"
+instruments = ["venus"]
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_resonance_thermometry/launch_resonance_thermometry.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/resonance_thermometry_preview.png"
+tags = ["resonance", "thermometry", "temperature", "doppler", "nereids", "endf", "tantalum", "furnace", "venus"]
+ask_examples = ["measure the temperature of my sample from resonances", "doppler broadening thermometry", "resonance thermometry"]
+
+[[app]]
 name = "Bragg-Edge Fitting Website"
 description = "Bragg-edge analysis website: equation playground, fitting demo, and upload & fit."
 category = "analysis"
@@ -1090,14 +1101,6 @@ instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_grating_normalization/launch_grating_normalization.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_grating_normalization_preview.png"
 tags = ["grating", "interferometry", "talbot", "phase stepping", "dark field", "normalization", "open beam", "tof", "rebin", "correlation length", "proton charge", "neunorm", "venus", "beta", "development"]
-
-[[app]]
-name = "Grating Normalization (debug mode)"
-description = "Grating Normalization started in debug mode: opens with the reference data set already loading (IPTS-38831, sample runs 33001-33010, open-beam runs 29661-29670), to try the tool without selecting data."
-category = "beta"
-instruments = ["venus"]
-command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_grating_normalization/launch_grating_normalization.sh", "--debug"]
-tags = ["grating", "interferometry", "normalization", "debug", "test data", "venus", "beta", "development"]
 
 [[app]]
 name = "Root Plant Processing"
