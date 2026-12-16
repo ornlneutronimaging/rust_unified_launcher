@@ -467,6 +467,11 @@ struct AppEntry {
     /// itself afterwards (the key can stay in the file).
     #[serde(default)]
     added: Option<String>,
+    /// Name of the production tool that does the same as this (beta) one:
+    /// the row says to use that one instead, and its Launch button is
+    /// disabled. Remove the key when the beta gets changes again.
+    #[serde(default)]
+    superseded_by: Option<String>,
 }
 
 /// How long an application counts as new after its `added` day.
@@ -526,6 +531,9 @@ impl AppEntry {
     }
 
     fn available(&self) -> bool {
+        if self.superseded_by.is_some() {
+            return false;
+        }
         if self.url.is_some() {
             return true;
         }
@@ -705,7 +713,17 @@ fn validate_config(cfg: &Config) -> Vec<String> {
             )
         })
     });
-    unknown_categories.chain(unknown_instruments).chain(bad_added).collect()
+    let bad_superseded = cfg.apps.iter().filter_map(|a| {
+        let prod = a.superseded_by.as_deref()?;
+        (!cfg.apps.iter().any(|b| b.name == prod)).then(|| {
+            format!("\"{}\" has superseded_by = \"{prod}\": no application of that name", a.name)
+        })
+    });
+    unknown_categories
+        .chain(unknown_instruments)
+        .chain(bad_added)
+        .chain(bad_superseded)
+        .collect()
 }
 
 /// Does a captured launch log look like a "browser already running / profile
@@ -1725,6 +1743,15 @@ mod new_badge_tests {
     }
 
     #[test]
+    fn a_superseded_beta_cannot_be_launched() {
+        let mut app: AppEntry =
+            toml::from_str("name = \"a\"\ncategory = \"beta\"\ncommand = [\"/bin/true\"]").unwrap();
+        assert!(app.available());
+        app.superseded_by = Some("b".into());
+        assert!(!app.available());
+    }
+
+    #[test]
     fn badge_lasts_a_month_from_the_added_day() {
         let mut app: AppEntry =
             toml::from_str("name = \"a\"\ncategory = \"rust\"\nadded = \"2026-12-01\"").unwrap();
@@ -2251,6 +2278,15 @@ fn app_row(
                         new_badge(ui, app);
                     }
                 });
+                if let Some(prod) = &app.superseded_by {
+                    ui.colored_label(
+                        theme::WARNING,
+                        format!(
+                            "⚠ Same as the production version: no need to use this one, \
+                             use “{prod}” instead."
+                        ),
+                    );
+                }
                 ui.label(
                     egui::RichText::new(&app.description)
                         .color(theme::text_emphasis(ui.visuals())),
@@ -2287,6 +2323,10 @@ fn app_row(
                             .on_hover_text(&hover)
                             .on_disabled_hover_text(if cooling {
                                 "Starting, please wait...".to_owned()
+                            } else if let Some(prod) = &app.superseded_by {
+                                format!(
+                                    "Identical to the production version: use “{prod}” instead"
+                                )
                             } else {
                                 format!("Not found: {hover}")
                             });

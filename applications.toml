@@ -1064,8 +1064,29 @@ name = "Normalization (VENUS & MARS) — beta"
 description = "Beta version of the Normalization application (rust_normalization_development, branch beta): the same VENUS white beam, VENUS TOF and MARS white beam workflows as the production one, with the changes under test before they are released. Currently identical to the production version (everything tested here was released on December 3, 2026)."
 category = "beta"
 added = "2026-12-03"
+superseded_by = "Normalization (VENUS & MARS)"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_normalization_development/launch_normalization.sh"]
 tags = ["normalization", "normalize", "ob", "open beam", "dark current", "tof", "white beam", "venus", "mars", "neunorm", "nrad", "ccd", "timepix", "beta", "development"]
+
+[[app]]
+name = "Dehydration / Hydration Correction (beta)"
+description = "Development version of the Dehydration / Hydration Correction (rust_dehydration_hydration_development, branch mbirtorch_hsnt), for the changes under test before they reach production. New: optional open beam (run numbers or folders) whose counts in the sample's region, summed over the TOF, are plotted — for the open-beam input of the mbirtorch pre-release (not yet passed to mbirtorch). Works on normalized data. Logs to dehydration_hydration_beta_<user>.log."
+category = "beta"
+instruments = ["venus"]
+added = "2026-12-16"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_dehydration_hydration_development/launch_dehydration_hydration.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/dehydration_hydration_preview.png"
+tags = ["denoise", "dehydration", "hydration", "hyperspectral", "mbirtorch", "hsnt", "open beam", "beta", "development"]
+
+[[app]]
+name = "Experiment Logbook (in development)"
+description = "Development version of the Experiment Logbook of an IPTS (runs, notes, pictures, experiments). New: when creating or editing an experiment, add all the runs of a sample folder at once (for example the radiography and the open-beam folders of a sample), with a filter."
+category = "beta"
+added = "2026-12-09"
+superseded_by = "Experiment Logbook"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/experiment_logbook_development/launch_run_logbook.sh"]
+preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/run_logbook_preview.png"
+tags = ["logbook", "notebook", "notes", "experiment", "runs", "ipts", "venus", "mars", "beta", "development"]
 
 [[app]]
 name = "Stripes Removal (tomopy)"
