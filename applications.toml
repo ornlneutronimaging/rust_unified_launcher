@@ -1053,7 +1053,9 @@ ask_examples = ["one chip is brighter than the others", "fix a chip offset", "le
 
 [[app]]
 name = "CT Reconstruction — NeCTAR (beta, mbirtorch)"
-description = "Beta version of NeCTAR (rust_ct_reconstruction_development, branch mbirtorch): the same white beam and TOF workflows, with the model-based iterative reconstruction running on mbirtorch (PyTorch) instead of MBIRJAX — the whole slice range goes to mbirtorch in one run, which sizes its own GPU bands, so no more job split or memory check. Logs to nectar_beta_<user>.log."
+description = "Beta version of NeCTAR (rust_ct_reconstruction_development, branch dehydration_hydration): the same white beam and TOF workflows as the production one, with the changes under test before they are released. Currently identical to the production version (everything tested here was released on December 18, 2026). Logs to nectar_beta_<user>.log."
+added = "2026-12-18"
+superseded_by = "CT Reconstruction (NeCTAR)"
 category = "beta"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ct_reconstruction_development/launch_nectar.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ct_reconstruction_preview.png"
