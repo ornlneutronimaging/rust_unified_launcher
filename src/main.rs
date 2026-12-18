@@ -1161,8 +1161,24 @@ enum Preview {
     Loaded(egui::TextureHandle),
 }
 
-fn load_texture(ctx: &egui::Context, name: &str, bytes: &[u8]) -> Option<egui::TextureHandle> {
-    let img = image::load_from_memory(bytes).ok()?;
+/// Longest side, in pixels, a texture is kept at: screenshots are often
+/// 2000-3000 px (10-24 MB decoded) but are shown a few hundred points wide.
+const PREVIEW_MAX_PX: u32 = 1000;
+const BACKDROP_MAX_PX: u32 = 1600;
+const LOGO_MAX_PX: u32 = 512;
+/// Preview textures kept at once (least recently shown is dropped).
+const PREVIEW_CACHE: usize = 8;
+
+fn load_texture(
+    ctx: &egui::Context,
+    name: &str,
+    bytes: &[u8],
+    max_px: u32,
+) -> Option<egui::TextureHandle> {
+    let mut img = image::load_from_memory(bytes).ok()?;
+    if img.width().max(img.height()) > max_px {
+        img = img.resize(max_px, max_px, image::imageops::FilterType::Triangle);
+    }
     let rgba = img.to_rgba8();
     let size = [rgba.width() as usize, rgba.height() as usize];
     let pixels = rgba.into_raw();
@@ -1177,7 +1193,7 @@ fn load_preview(ctx: &egui::Context, app: &AppEntry, idx: usize) -> Preview {
     let Ok(bytes) = std::fs::read(path) else {
         return Preview::Missing;
     };
-    match load_texture(ctx, &format!("preview_{idx}"), &bytes) {
+    match load_texture(ctx, &format!("preview_{idx}"), &bytes, PREVIEW_MAX_PX) {
         Some(tex) => Preview::Loaded(tex),
         None => Preview::Missing,
     }
@@ -1890,6 +1906,8 @@ struct App {
     backdrops: HashMap<String, Option<egui::TextureHandle>>,
     available: Vec<bool>,
     previews: HashMap<usize, Preview>,
+    /// Preview indices, least recently shown first.
+    preview_order: Vec<usize>,
     /// Index into apps of the entry shown in the preview panel (last hovered
     /// or keyboard-selected).
     selected: Option<usize>,
@@ -1969,6 +1987,7 @@ impl App {
             backdrops: HashMap::new(),
             available: Vec::new(),
             previews: HashMap::new(),
+            preview_order: Vec::new(),
             selected: None,
             highlighted: None,
             scroll_to_highlight: false,
@@ -2012,6 +2031,7 @@ impl App {
         self.config = load_config(&self.config_path, self.instrument.as_deref());
         self.config_mtime = config_mtime(&self.config_path);
         self.previews.clear();
+        self.preview_order.clear();
         // A launcher left open for days: the NEW badges and dated notices
         // follow the calendar at every reload.
         let today = local_date();
@@ -2359,7 +2379,7 @@ fn app_row(
 impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         if self.logo.is_none() {
-            self.logo = load_texture(ctx, "imaging_logo", LOGO_BYTES);
+            self.logo = load_texture(ctx, "imaging_logo", LOGO_BYTES, LOGO_MAX_PX);
         }
         let now = ctx.input(|i| i.time);
         self.tutorial.show(ctx);
@@ -3106,7 +3126,7 @@ impl eframe::App for App {
                 let tex = self.backdrops.entry(path.clone()).or_insert_with(|| {
                     std::fs::read(path)
                         .ok()
-                        .and_then(|bytes| load_texture(ctx, &format!("backdrop_{path}"), &bytes))
+                        .and_then(|bytes| load_texture(ctx, &format!("backdrop_{path}"), &bytes, BACKDROP_MAX_PX))
                 });
                 if let Some(tex) = tex {
                     paint_backdrop(
@@ -3307,6 +3327,12 @@ impl eframe::App for App {
                         if !self.previews.contains_key(&idx) {
                             let preview = load_preview(ctx, app, idx);
                             self.previews.insert(idx, preview);
+                        }
+                        self.preview_order.retain(|&i| i != idx);
+                        self.preview_order.push(idx);
+                        while self.preview_order.len() > PREVIEW_CACHE {
+                            let old = self.preview_order.remove(0);
+                            self.previews.remove(&old);
                         }
                         let image_h = (panel_h
                             - ui.min_rect().height()
