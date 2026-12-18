@@ -849,8 +849,8 @@ preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/tpx3_ne
 tags = ["tpx3", "timepix3", "nexus", "compare", "events", "tof", "dead pixels", "report", "rustpix"]
 
 [[app]]
-name = "MCP Chips Aligner"
-description = "Load an uncorrected Timepix TIFF, interactively align the four MCP chips and export the offsets as a config.py snippet."
+name = "MCP Chips Offset Calculator"
+description = "Calculate the offsets to apply to the four Timepix MCP chips: load an uncorrected TIFF, align the chips interactively and export the offsets as a config.py snippet (to be checked afterwards with the MCP Chips Correction Checker)."
 category = "restricted"
 instruments = ["venus"]
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_mcp_chips_correction/launch_chips_aligner.sh"]
@@ -1060,6 +1060,15 @@ category = "beta"
 command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_ct_reconstruction_development/launch_nectar.sh"]
 preview = "/SNS/VENUS/shared/software/git/rust_unified_launcher/previews/rust_ct_reconstruction_preview.png"
 tags = ["tomography", "nectar", "ct", "reconstruction", "mbirtorch", "torch", "beta", "development"]
+
+[[app]]
+name = "Chips Corrector (beta)"
+description = "Apply, or not, the Timepix chips alignment (offsets of a config.py; Timepix1 for now, Timepix3 to come) and then fill, or not, the gaps. Type the IPTS, then a run, a list of runs, or browse for one or several folders of TIFF images: the original is shown on the left, the corrected data on the right, each with its colorbar and mirrored profiles. Save / load the whole session as a file and log it as a new cell of the experiment logbook of the IPTS. Beta: the gap-filling algorithms are still to come."
+category = "beta"
+instruments = ["venus"]
+added = "2026-12-18"
+command = ["/bin/bash", "/SNS/VENUS/shared/software/git/rust_chips_corrector/launch_chips_corrector.sh"]
+tags = ["chips", "timepix", "timepix1", "timepix3", "alignment", "gaps", "mcp", "correction", "logbook", "beta"]
 
 [[app]]
 name = "Normalization (VENUS & MARS) — beta"
